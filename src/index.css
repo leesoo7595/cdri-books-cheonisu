@@ -1,0 +1,48 @@
+@import 'tailwindcss';
+
+@theme {
+  --font-sans:
+    'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', system-ui, -apple-system, sans-serif;
+
+  --color-primary: #4880ee;
+  --color-primary-strong: #346bd8;
+  --color-danger: #e84118;
+  --color-surface: #f2f4f6;
+  --color-line: #d2d6da;
+  --color-title: #1a1a1c;
+  --color-body: #353c49;
+  --color-secondary: #6d7582;
+  --color-subtitle: #8d94a0;
+
+  --text-title1: 1.5rem;
+  --text-title1--line-height: 1.5rem;
+  --text-title2: 1.375rem;
+  --text-title2--line-height: 1.5rem;
+  --text-title3: 1.125rem;
+  --text-title3--line-height: 1.625rem;
+  --text-body1: 1.25rem;
+  --text-body1--line-height: 1.5rem;
+  --text-body2: 0.875rem;
+  --text-body2--line-height: 1.25rem;
+  --text-caption: 1rem;
+  --text-caption--line-height: 1.5rem;
+  --text-small: 0.625rem;
+  --text-small--line-height: 1rem;
+
+  --container-content: 60rem;
+}
+
+@layer base {
+  body {
+    @apply bg-white font-sans text-body antialiased;
+  }
+
+  button:not(:disabled),
+  select {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-primary;
+  }
+}
