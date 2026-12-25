@@ -1,6 +1,7 @@
 import { useSearchParams } from 'react-router';
 import type { BookSearchTarget } from '@/_apis/kakao/book.type';
 import { EmptyState } from '@/_components/ui/empty-state';
+import { ResultCount } from '@/_components/ui/result-count';
 import { BookResults } from './_containers/book-results/book-results';
 import { SearchForm } from './_containers/search-form/search-form';
 
@@ -14,7 +15,7 @@ export function SearchPage() {
   return (
     <>
       <title>도서 검색 | CERTICOS BOOKS</title>
-      <h1 className="mb-4 text-title2 font-bold text-title">도서 검색</h1>
+      <h1 className="mb-7 text-title2 font-bold text-title">도서 검색</h1>
       <SearchForm
         condition={{ query, target }}
         onSearch={(next) =>
@@ -29,7 +30,10 @@ export function SearchPage() {
         {query ? (
           <BookResults condition={{ query, target }} />
         ) : (
-          <EmptyState message="검색어를 입력해 책을 찾아보세요." />
+          <>
+            <ResultCount label="도서 검색 결과" count={0} />
+            <EmptyState message="검색된 결과가 없습니다." />
+          </>
         )}
       </div>
     </>

@@ -8,8 +8,8 @@ interface EmptyStateProps {
 
 export function EmptyState({ message, action }: EmptyStateProps) {
   return (
-    <div className="flex flex-col items-center gap-6 py-28 text-center">
-      <BookIcon className="size-20 text-primary" />
+    <div className="flex flex-col items-center gap-6 py-30 text-center">
+      <BookIcon className="size-20 object-cover" />
       <p className="text-caption text-secondary">{message}</p>
       {action}
     </div>

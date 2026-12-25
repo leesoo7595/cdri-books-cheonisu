@@ -43,8 +43,8 @@ export function SearchInput({
       }}
     >
       <div className="absolute inset-x-0 top-0 z-10 rounded-3xl bg-surface">
-        <div className="flex h-12.5 items-center gap-3 px-3">
-          <SearchIcon className="size-6 shrink-0 text-title" />
+        <div className="flex h-12.5 items-center gap-2.75 px-2.5">
+          <SearchIcon className="shrink-0" />
           <input
             ref={inputRef}
             type="text"

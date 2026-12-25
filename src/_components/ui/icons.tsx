@@ -1,4 +1,9 @@
 import type { SVGProps } from 'react';
+import bookUrl from './assets/book.png';
+import chevronUrl from './assets/chevron.svg';
+import likeFillUrl from './assets/like-fill.svg';
+import likeLineUrl from './assets/like-line.svg';
+import searchUrl from './assets/search.svg';
 
 type IconProps = SVGProps<SVGSVGElement>;
 
@@ -14,15 +19,6 @@ function Icon(props: IconProps) {
       aria-hidden="true"
       {...props}
     />
-  );
-}
-
-export function SearchIcon(props: IconProps) {
-  return (
-    <Icon {...props}>
-      <circle cx="11" cy="11" r="7" />
-      <path d="m20 20-4-4" />
-    </Icon>
   );
 }
 
@@ -42,18 +38,26 @@ export function ChevronDownIcon(props: IconProps) {
   );
 }
 
-export function HeartIcon({ filled, ...props }: IconProps & { filled: boolean }) {
+interface ImageIconProps {
+  className?: string;
+}
+
+export function SearchIcon({ className }: ImageIconProps) {
+  return <img src={searchUrl} alt="" className={className} />;
+}
+
+export function AccordionIcon({ isOpen }: { isOpen: boolean }) {
   return (
-    <Icon {...props} fill={filled ? 'currentColor' : 'rgb(0 0 0 / 0.25)'}>
-      <path d="M12 20.500 4.200 12.700a5 5 0 0 1 7.100-7.100l.7.700.7-.7a5 5 0 0 1 7.100 7.100Z" />
-    </Icon>
+    <span className="flex h-2 w-3.5 items-center justify-center">
+      <img src={chevronUrl} alt="" className={isOpen ? '-rotate-90' : 'rotate-90'} />
+    </span>
   );
 }
 
-export function BookIcon(props: IconProps) {
-  return (
-    <Icon strokeWidth={1.5} {...props}>
-      <path d="M12 6.500C10 5 7 4.500 3 4.500v13.500c4 0 7 .5 9 2 2-1.500 5-2 9-2V4.500c-4 0-7 .5-9 2Zm0 0V20" />
-    </Icon>
-  );
+export function HeartIcon({ filled, className }: ImageIconProps & { filled: boolean }) {
+  return <img src={filled ? likeFillUrl : likeLineUrl} alt="" className={className} />;
+}
+
+export function BookIcon({ className }: ImageIconProps) {
+  return <img src={bookUrl} alt="" className={className} />;
 }

@@ -66,7 +66,7 @@ export function DetailSearchPopover({ onSearch }: DetailSearchPopoverProps) {
         <div
           role="dialog"
           aria-label="상세 검색"
-          className="absolute top-full right-0 z-20 mt-3 w-90 max-w-[calc(100vw-2rem)] rounded-lg bg-white px-6 py-9 shadow-[0_4px_14px_6px_rgb(151_151_151/0.15)] md:right-1/2 md:translate-x-1/2"
+          className="absolute top-full right-0 z-20 mt-3.75 w-90 max-w-[calc(100vw-2rem)] rounded-lg bg-white px-6 py-9 shadow-[0_4px_14px_6px_rgb(151_151_151/0.15)] md:right-1/2 md:translate-x-1/2"
         >
           <button
             type="button"

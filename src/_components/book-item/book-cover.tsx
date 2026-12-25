@@ -18,7 +18,7 @@ export function BookCover({ src, title, className }: BookCoverProps) {
         aria-label={`${alt} 없음`}
         className={`flex items-center justify-center bg-surface text-subtitle ${className}`}
       >
-        <BookIcon className="w-1/2" />
+        <BookIcon className="w-1/2 opacity-60" />
       </div>
     );
   }

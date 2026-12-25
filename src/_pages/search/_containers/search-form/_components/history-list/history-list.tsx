@@ -8,7 +8,7 @@ interface HistoryListProps {
 
 export function HistoryList({ history, onSelect, onRemove }: HistoryListProps) {
   return (
-    <ul aria-label="최근 검색어" className="flex flex-col gap-4 pt-2 pr-6 pb-6 pl-13">
+    <ul aria-label="최근 검색어" className="flex flex-col gap-4 pt-4 pr-6.25 pb-6 pl-12.75">
       {history.map((keyword) => (
         <li key={keyword} className="flex items-center gap-4 text-caption text-subtitle">
           <button
@@ -24,7 +24,7 @@ export function HistoryList({ history, onSelect, onRemove }: HistoryListProps) {
             onClick={() => onRemove(keyword)}
             className="text-title"
           >
-            <CloseIcon className="size-5" />
+            <CloseIcon className="size-6" />
           </button>
         </li>
       ))}

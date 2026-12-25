@@ -15,8 +15,8 @@ const VARIANT_CLASS: Record<Variant, string> = {
 };
 
 const SIZE_CLASS: Record<Size, string> = {
-  sm: 'text-body2 h-9 px-3',
-  md: 'text-caption h-12 px-5 font-medium',
+  sm: 'h-9 px-2.5 text-body2',
+  md: 'text-caption h-12 px-5',
 };
 
 function getClassName({ variant = 'primary', size = 'md' }: StyleProps, className = '') {

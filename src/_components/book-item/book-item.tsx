@@ -2,8 +2,9 @@ import { memo, useId, useState, type ReactNode } from 'react';
 import type { Book } from '@/_apis/kakao/book.type';
 import { formatPrice } from '@/_utils/format-price';
 import { Button, ExternalLinkButton } from '../ui/button';
-import { ChevronDownIcon, HeartIcon } from '../ui/icons';
+import { AccordionIcon } from '../ui/icons';
 import { BookCover } from './book-cover';
+import { WishButton } from './wish-button';
 
 interface BookItemProps {
   book: Book;
@@ -20,6 +21,7 @@ export const BookItem = memo(function BookItem({ book, isWished, onToggleWish }:
   const toggleButton = (
     <Button
       variant="gray"
+      className="w-28.75"
       aria-expanded={isOpen}
       aria-controls={isOpen ? detailId : undefined}
       aria-label={`${book.title} 상세보기`}
@@ -31,25 +33,37 @@ export const BookItem = memo(function BookItem({ book, isWished, onToggleWish }:
       }}
     >
       상세보기
-      <ChevronDownIcon className={`size-4 transition-transform ${isOpen ? 'rotate-180' : ''}`} />
+      <AccordionIcon isOpen={isOpen} />
     </Button>
+  );
+
+  const cover = (
+    <div className={`relative shrink-0 ${isOpen ? 'h-70 w-52.5' : 'h-17 w-12'}`}>
+      <BookCover src={book.thumbnail} title={book.title} className="size-full" />
+      <WishButton
+        title={book.title}
+        isWished={isWished}
+        size={isOpen ? 'md' : 'sm'}
+        onToggle={() => onToggleWish(book)}
+      />
+    </div>
   );
 
   if (!isOpen) {
     return (
-      <li className="flex flex-wrap items-center gap-x-6 gap-y-3 border-b border-line py-4 md:h-25 md:flex-nowrap md:px-4 md:py-0">
-        <BookCover src={book.thumbnail} title={book.title} className="h-17 w-12 shrink-0" />
-        <div className="flex min-w-0 flex-1 flex-col gap-1 md:flex-row md:items-center md:gap-4">
-          <h2 className="truncate text-title3 font-bold text-title">{book.title}</h2>
-          <p className="max-w-full truncate text-body2 text-secondary md:max-w-48 md:shrink-0">
+      <li className="flex flex-wrap items-center gap-x-6 gap-y-3 border-b border-line py-4 lg:h-25 lg:flex-nowrap lg:gap-x-12 lg:py-0 lg:pr-4 lg:pl-12">
+        {cover}
+        <div className="flex min-w-0 flex-1 flex-col gap-1 lg:flex-row lg:items-center lg:gap-4">
+          <h2 className="truncate text-title3 font-bold">{book.title}</h2>
+          <p className="max-w-full truncate text-body2 text-secondary lg:max-w-40 lg:shrink-0">
             {authors}
           </p>
         </div>
-        <p className="text-title3 font-bold text-title md:min-w-24 md:text-right">
+        <p className="text-title3 font-bold lg:mr-2 lg:text-right">
           {formatPrice(book.salePrice ?? book.price)}
         </p>
-        <div className="ml-auto flex gap-2">
-          <PurchaseLink book={book} />
+        <div className="ml-auto flex gap-2 lg:ml-0">
+          <PurchaseLink book={book} className="w-28.75" />
           {toggleButton}
         </div>
       </li>
@@ -59,44 +73,33 @@ export const BookItem = memo(function BookItem({ book, isWished, onToggleWish }:
   return (
     <li
       id={detailId}
-      className="flex flex-col gap-6 border-b border-line py-6 md:flex-row md:gap-8 md:px-4"
+      className="flex flex-col gap-6 border-b border-line py-6 lg:min-h-86 lg:flex-row lg:justify-between lg:gap-8 lg:pt-6 lg:pr-4 lg:pb-10 lg:pl-13.5"
     >
-      <div className="relative h-70 w-52 shrink-0 self-center md:self-start">
-        <BookCover src={book.thumbnail} title={book.title} className="size-full" />
-        <button
-          type="button"
-          aria-pressed={isWished}
-          aria-label={`${book.title} 찜하기`}
-          onClick={() => onToggleWish(book)}
-          className={`absolute top-2 right-2 ${isWished ? 'text-danger' : 'text-white'}`}
-        >
-          <HeartIcon filled={isWished} className="size-6" />
-        </button>
-      </div>
-      <div className="min-w-0 flex-1">
-        <h2 className="text-title3 font-bold text-title">{book.title}</h2>
-        <p className="mt-1 text-body2 text-secondary">{authors}</p>
-        <h3 className="mt-4 text-body2 font-bold text-title">책 소개</h3>
-        <p className="mt-3 text-body2 break-words whitespace-pre-line">
+      <div className="self-center lg:self-start">{cover}</div>
+      <div className="min-w-0 lg:mt-5 lg:mr-auto lg:w-90">
+        <div className="flex flex-wrap items-center gap-x-4">
+          <h2 className="text-title3 font-bold">{book.title}</h2>
+          <p className="text-body2 text-subtitle">{authors}</p>
+        </div>
+        <h3 className="mt-4 text-body2 leading-6.5 font-bold">책 소개</h3>
+        <p className="mt-3 text-small break-words whitespace-pre-line">
           {book.contents || '등록된 책 소개가 없습니다.'}
         </p>
       </div>
-      <div className="flex shrink-0 flex-col items-end justify-between gap-6 md:w-60">
+      <div className="flex shrink-0 flex-col items-end justify-between gap-6 lg:w-60">
         {toggleButton}
         <div className="flex w-full flex-col gap-7">
-          <dl className="flex flex-col gap-2 text-right">
+          <dl className="flex flex-col gap-2 pr-1 text-right">
             <PriceRow label="원가">
               {book.salePrice === null ? (
-                <span className="text-title3 font-bold text-title">{formatPrice(book.price)}</span>
+                <span className="text-title3 font-bold">{formatPrice(book.price)}</span>
               ) : (
-                <del className="text-title3 font-light">{formatPrice(book.price)}</del>
+                <del className="text-title3 font-[350]">{formatPrice(book.price)}</del>
               )}
             </PriceRow>
             {book.salePrice !== null && (
               <PriceRow label="할인가">
-                <span className="text-title3 font-bold text-title">
-                  {formatPrice(book.salePrice)}
-                </span>
+                <span className="text-title3 font-bold">{formatPrice(book.salePrice)}</span>
               </PriceRow>
             )}
           </dl>
