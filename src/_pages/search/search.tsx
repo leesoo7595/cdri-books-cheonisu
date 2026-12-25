@@ -2,11 +2,12 @@ import { useSearchParams } from 'react-router';
 import type { BookSearchTarget } from '@/_apis/kakao/book.type';
 import { EmptyState } from '@/_components/ui/empty-state';
 import { BookResults } from './_containers/book-results/book-results';
+import { SearchForm } from './_containers/search-form/search-form';
 
 const TARGETS: readonly string[] = ['title', 'person', 'publisher'] satisfies BookSearchTarget[];
 
 export function SearchPage() {
-  const [searchParams] = useSearchParams();
+  const [searchParams, setSearchParams] = useSearchParams();
   const query = searchParams.get('query')?.trim() ?? '';
   const target = parseTarget(searchParams.get('target'));
 
@@ -14,6 +15,14 @@ export function SearchPage() {
     <>
       <title>도서 검색 | CERTICOS BOOKS</title>
       <h1 className="mb-4 text-title2 font-bold text-title">도서 검색</h1>
+      <SearchForm
+        condition={{ query, target }}
+        onSearch={(next) =>
+          setSearchParams(
+            next.target ? { query: next.query, target: next.target } : { query: next.query },
+          )
+        }
+      />
       <div className="mt-6">
         {query ? (
           <BookResults condition={{ query, target }} />
