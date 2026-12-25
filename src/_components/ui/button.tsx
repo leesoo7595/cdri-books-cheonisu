@@ -1,4 +1,4 @@
-import type { AnchorHTMLAttributes, ButtonHTMLAttributes } from 'react';
+import type { ComponentProps } from 'react';
 
 type Variant = 'primary' | 'gray' | 'outline';
 type Size = 'sm' | 'md';
@@ -29,7 +29,7 @@ export function Button({
   className,
   type = 'button',
   ...props
-}: StyleProps & ButtonHTMLAttributes<HTMLButtonElement>) {
+}: StyleProps & ComponentProps<'button'>) {
   return <button type={type} className={getClassName({ variant, size }, className)} {...props} />;
 }
 
@@ -38,7 +38,7 @@ export function ExternalLinkButton({
   size,
   className,
   ...props
-}: StyleProps & AnchorHTMLAttributes<HTMLAnchorElement>) {
+}: StyleProps & ComponentProps<'a'>) {
   return (
     <a
       target="_blank"
