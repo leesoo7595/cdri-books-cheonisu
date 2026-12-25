@@ -43,6 +43,7 @@ Fractal Layered Architecture(FLA)를 따릅니다. 레이어는 `_pages → _con
 src/
 ├── main.tsx                         # 진입점, QueryClientProvider, Router
 ├── _pages/
+│   ├── root-layout.tsx              # 상단 메뉴와 본문 공통 레이아웃
 │   ├── search/
 │   │   ├── search.tsx               # 라우트, URL 검색 조건 동기화
 │   │   └── _containers/
@@ -54,7 +55,7 @@ src/
 ├── _components/
 │   ├── gnb/                         # 상단 메뉴
 │   ├── book-item/                   # 접힌 행과 아코디언, 두 페이지 공용
-│   └── ui/                          # button, input, select, empty-state, spinner
+│   └── ui/                          # button, input, select, empty-state, scroll-trigger 등
 ├── _apis/
 │   ├── kakao/                       # API 클라이언트, 책 검색 요청과 타입
 │   └── storage/                     # 검색 기록과 찜 목록 저장
@@ -73,6 +74,7 @@ src/
 | TanStack Query v5 | 필수 스택. 캐시, 무한 스크롤, 로딩·에러 상태를 한 곳에서 다룹니다 |
 | React Router | 도서 검색과 내가 찜한 책 두 화면을 페이지 단위로 나눕니다 |
 | Tailwind CSS | 색, 글자 크기, 간격 같은 디자인 토큰을 설정 한 곳에 모읍니다 |
+| Fontsource (Noto Sans KR) | 디자인 글꼴을 외부 요청 없이 함께 배포합니다 |
 | ESLint, Prettier | 일관된 코드 스타일 |
 
 API 요청은 한 종류뿐이라 HTTP 라이브러리 없이 fetch 기반의 얇은 클라이언트로 처리했습니다.
