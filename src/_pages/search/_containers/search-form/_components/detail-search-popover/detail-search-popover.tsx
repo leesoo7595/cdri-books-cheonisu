@@ -86,7 +86,7 @@ export function DetailSearchPopover({ onSearch }: DetailSearchPopoverProps) {
           >
             <div className="flex gap-1">
               <Select
-                aria-label="검색 조건"
+                label="검색 조건"
                 value={target}
                 options={TARGET_OPTIONS}
                 onValueChange={setTarget}
