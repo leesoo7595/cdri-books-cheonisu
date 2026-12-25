@@ -7,12 +7,12 @@ const MENUS = [
 
 export function Gnb() {
   return (
-    <header className="flex flex-wrap items-center gap-x-10 gap-y-3 px-4 py-6 lg:relative lg:h-20 lg:px-[8.33%] lg:py-0">
+    <header className="flex flex-wrap items-center gap-x-10 gap-y-3 px-4 py-6 md:relative md:h-20 md:px-[8.33%] md:py-0">
       <Link to="/" className="text-title1 font-bold">
         CERTICOS BOOKS
       </Link>
-      <nav aria-label="주 메뉴" className="lg:absolute lg:top-6.5 lg:left-[39.95%]">
-        <ul className="flex gap-10 lg:gap-14">
+      <nav aria-label="주 메뉴" className="md:absolute md:top-6.5 md:left-[39.95%]">
+        <ul className="flex gap-10 md:gap-14">
           {MENUS.map(({ to, label }) => (
             <li key={to}>
               <NavLink
