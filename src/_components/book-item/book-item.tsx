@@ -86,7 +86,7 @@ export const BookItem = memo(function BookItem({ book, isWished, onToggleWish }:
           {book.contents || '등록된 책 소개가 없습니다.'}
         </p>
       </div>
-      <div className="flex shrink-0 flex-col items-end justify-between gap-6 lg:w-60">
+      <div className="flex shrink-0 flex-col items-end justify-between gap-6 lg:w-60 lg:pt-0.5">
         {toggleButton}
         <div className="flex w-full flex-col gap-7">
           <dl className="flex flex-col gap-2 pr-1 text-right">
