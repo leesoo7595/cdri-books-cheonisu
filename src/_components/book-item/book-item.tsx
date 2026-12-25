@@ -1,4 +1,4 @@
-import { memo, useId, useState } from 'react';
+import { memo, useId, useState, type ReactNode } from 'react';
 import type { Book } from '@/_apis/kakao/book.type';
 import { formatPrice } from '@/_utils/format-price';
 import { Button, ExternalLinkButton } from '../ui/button';
@@ -13,6 +13,7 @@ interface BookItemProps {
 
 export const BookItem = memo(function BookItem({ book, isWished, onToggleWish }: BookItemProps) {
   const [isOpen, setIsOpen] = useState(false);
+  const [hasToggled, setHasToggled] = useState(false);
   const detailId = useId();
   const authors = book.authors.join(', ');
 
@@ -22,7 +23,12 @@ export const BookItem = memo(function BookItem({ book, isWished, onToggleWish }:
       aria-expanded={isOpen}
       aria-controls={isOpen ? detailId : undefined}
       aria-label={`${book.title} 상세보기`}
-      onClick={() => setIsOpen((previous) => !previous)}
+      // 접힌 행과 펼친 행의 버튼은 서로 다른 요소라, 바뀔 때 키보드 포커스를 옮겨 준다.
+      autoFocus={hasToggled}
+      onClick={() => {
+        setIsOpen((previous) => !previous);
+        setHasToggled(true);
+      }}
     >
       상세보기
       <ChevronDownIcon className={`size-4 transition-transform ${isOpen ? 'rotate-180' : ''}`} />
@@ -113,7 +119,7 @@ function PurchaseLink({ book, className }: { book: Book; className?: string }) {
   );
 }
 
-function PriceRow({ label, children }: { label: string; children: React.ReactNode }) {
+function PriceRow({ label, children }: { label: string; children: ReactNode }) {
   return (
     <div className="flex items-center justify-end gap-2">
       <dt className="text-small text-subtitle">{label}</dt>
