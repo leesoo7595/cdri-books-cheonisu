@@ -20,6 +20,8 @@ export function SearchPage() {
         onSearch={(next) =>
           setSearchParams(
             next.target ? { query: next.query, target: next.target } : { query: next.query },
+            // 늦게 반영되면 그 사이 새로 입력한 검색어를 이전 값으로 덮어쓴다.
+            { flushSync: true },
           )
         }
       />
