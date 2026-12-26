@@ -2,7 +2,7 @@
 
 2026년 12월 25일 · 천이수
 
-**feature:** 001 · **slug:** book-search · **prefix:** BK · **status:** in-progress · **마감:** 2026-12-26
+**feature:** 001 · **slug:** book-search · **prefix:** BK · **status:** done · **마감:** 2026-12-26
 
 카카오 다음 책 검색 API로 책을 찾아보는 웹 앱을 과제 피그마 디자인대로 만든다. 필수 기술은 React, TypeScript, React Query이고, 결과물은 공개 GitHub 저장소와 README로 제출한다. 평가 기준은 UI 구현력과 재사용 가능한 컴포넌트 설계, 코드 가독성과 유지보수성, 상태 관리와 API 연동, 성능 최적화다.
 
@@ -143,4 +143,4 @@ src/
 ## 제출물
 
 - 공개 GitHub 저장소
-- README (BK-AC-005의 다섯 항목)
+- README (BK-AC-008의 다섯 항목)
