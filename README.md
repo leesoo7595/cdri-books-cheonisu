@@ -4,7 +4,6 @@
 
 - 작성자: 천이수
 - 구현 스펙: [specs/001-book-search/spec.md](specs/001-book-search/spec.md)
-- 배포 링크: (배포 후 추가)
 
 ## 1. 프로젝트 개요
 
